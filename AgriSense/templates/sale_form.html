@@ -1,0 +1,554 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .agri-sale {
+        padding: 22px 10px;
+        color: #263c2c;
+    }
+
+    /* Header */
+    .sale-header {
+        background: linear-gradient(120deg, #123f29, #207447, #31965a);
+        border-radius: 18px;
+        padding: 30px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 28px;
+        box-shadow: 0 8px 22px rgba(22,91,49,.13);
+    }
+
+    .sale-header::after {
+        content: "";
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        right: -45px;
+        top: -75px;
+        border: 25px solid rgba(255,255,255,.07);
+        border-radius: 50%;
+    }
+
+    .header-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .header-icon {
+        width: 58px;
+        height: 58px;
+        background: rgba(255,255,255,.15);
+        border: 1px solid rgba(255,255,255,.2);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 27px;
+    }
+
+    .sale-header h2 {
+        font-size: 27px;
+        font-weight: 750;
+        margin-bottom: 6px;
+    }
+
+    .sale-header p {
+        color: #d9f0df;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .crop-label {
+        display: inline-block;
+        margin-top: 13px;
+        padding: 7px 13px;
+        background: rgba(255,255,255,.15);
+        border-radius: 7px;
+        font-size: 13px;
+        color: white;
+    }
+
+    /* Main card */
+    .sale-main {
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    .sale-card {
+        background: #fff;
+        border: 1px solid #e9f0e9;
+        border-radius: 17px;
+        padding: 32px;
+        box-shadow: 0 5px 22px rgba(32,75,42,.055);
+    }
+
+    .form-title {
+        color: #17472c;
+        font-weight: 750;
+        font-size: 21px;
+        margin-bottom: 6px;
+    }
+
+    .form-description {
+        color: #829087;
+        font-size: 13px;
+        margin-bottom: 27px;
+    }
+
+    /* Available quantity */
+    .quantity-banner {
+        background: linear-gradient(110deg, #eff8f0, #f7fbf3);
+        border: 1px solid #dceedd;
+        border-radius: 13px;
+        padding: 20px;
+        margin-bottom: 28px;
+    }
+
+    .quantity-icon {
+        width: 47px;
+        height: 47px;
+        background: #dcefe0;
+        color: #258149;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+    }
+
+    .quantity-label {
+        color: #708276;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .quantity-value {
+        color: #1e6338;
+        font-size: 23px;
+        font-weight: 750;
+        margin: 3px 0 0;
+    }
+
+    /* Section */
+    .form-section {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin: 27px 0 19px;
+        padding-bottom: 13px;
+        border-bottom: 1px solid #e9f0e9;
+    }
+
+    .section-icon {
+        width: 36px;
+        height: 36px;
+        background: #e9f5ec;
+        color: #258049;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+    }
+
+    .form-section h6 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        color: #28583a;
+    }
+
+    .form-section small {
+        color: #94a198;
+        font-size: 11px;
+    }
+
+    /* Fields */
+    .field-label {
+        color: #344f3b;
+        font-size: 13px;
+        font-weight: 650;
+        margin-bottom: 9px;
+    }
+
+    .field-label i {
+        color: #368b50;
+        margin-right: 5px;
+    }
+
+    .agri-sale .form-control {
+        min-height: 47px;
+        background: #fafcf9;
+        border: 1px solid #dfe9df;
+        border-radius: 9px;
+        padding: 11px 14px;
+        font-size: 13px;
+        color: #344b39;
+        transition: .2s;
+    }
+
+    .agri-sale .form-control:focus {
+        border-color: #31965a;
+        background: #fff;
+        box-shadow: 0 0 0 3px rgba(49,150,90,.11);
+    }
+
+    .field-help {
+        color: #97a198;
+        font-size: 11px;
+        margin-top: 6px;
+    }
+
+    /* Revenue preview */
+    .revenue-box {
+        background: #f3f8ff;
+        border: 1px solid #e0eaf8;
+        border-radius: 11px;
+        padding: 17px;
+        margin-top: 25px;
+    }
+
+    .revenue-box i {
+        color: #3276bc;
+        font-size: 20px;
+    }
+
+    .revenue-box small {
+        color: #71859a;
+        font-size: 12px;
+    }
+
+    .revenue-box strong {
+        color: #235c91;
+        font-size: 19px;
+        display: block;
+    }
+
+    /* Error messages */
+    .sale-alert {
+        border: none;
+        border-left: 4px solid #dc3545;
+        border-radius: 8px;
+        background: #fff1f1;
+        color: #a32932;
+        padding: 13px 16px;
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    /* Buttons */
+    .form-actions {
+        border-top: 1px solid #edf1ed;
+        margin-top: 28px;
+        padding-top: 23px;
+    }
+
+    .btn-sale-save {
+        background: #237b45;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 12px 25px;
+        font-size: 13px;
+        font-weight: 650;
+        transition: .25s;
+    }
+
+    .btn-sale-save:hover {
+        background: #165b32;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 12px rgba(35,123,69,.2);
+    }
+
+    .btn-sale-cancel {
+        background: white;
+        color: #53665a;
+        border: 1px solid #dce5dc;
+        border-radius: 9px;
+        padding: 12px 23px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .btn-sale-cancel:hover {
+        background: #f2f7f2;
+        color: #245b36;
+    }
+
+    @media(max-width:576px) {
+        .sale-header {
+            padding: 22px;
+        }
+
+        .sale-header h2 {
+            font-size: 22px;
+        }
+
+        .sale-card {
+            padding: 20px;
+        }
+    }
+</style>
+
+
+<div class="agri-sale">
+
+    <!-- PAGE HEADER -->
+    <div class="sale-header">
+
+        <div class="header-content">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <div class="header-icon">
+                    <i class="bi bi-cart-check"></i>
+                </div>
+
+                <div>
+                    <h2>Crop Sales Management</h2>
+                    <p>Record harvested crop sales and track your farming revenue.</p>
+                </div>
+
+            </div>
+
+            <div class="crop-label">
+                <i class="bi bi-flower1 me-2"></i>
+                Current Crop: <strong>{{ crop.name }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN FORM -->
+    <div class="sale-main">
+
+        <div class="sale-card">
+
+            <h4 class="form-title">Record New Sale</h4>
+
+            <p class="form-description">
+                Enter your crop sales information to maintain accurate
+                harvesting and revenue records.
+            </p>
+
+
+            <!-- ERROR MESSAGES -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert sale-alert">
+                        <i class="bi bi-exclamation-circle-fill me-2"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+
+            <!-- AVAILABLE QUANTITY -->
+            <div class="quantity-banner">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <div class="quantity-icon">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+
+                    <div>
+                        <div class="quantity-label">
+                            AVAILABLE HARVESTED QUANTITY
+                        </div>
+
+                        <p class="quantity-value">
+                            {{ remaining_quantity|default:crop.harvested_quantity }}
+                        </p>
+                    </div>
+
+                    <div class="ms-auto text-success">
+                        <i class="bi bi-check-circle-fill fs-4"></i>
+                    </div>
+
+                </div>
+
+                <small class="text-muted d-block mt-2">
+                    Quantity available for selling after previous sales.
+                </small>
+
+            </div>
+
+
+            <form method="post">
+
+                {% csrf_token %}
+
+
+                <!-- SECTION 1 -->
+                <div class="form-section">
+
+                    <div class="section-icon">
+                        <i class="bi bi-info-circle"></i>
+                    </div>
+
+                    <div>
+                        <h6>Sale Information</h6>
+                        <small>Enter your crop sale details</small>
+                    </div>
+
+                </div>
+
+
+                <div class="row g-4">
+
+                    <!-- SALE DATE -->
+                    <div class="col-md-6">
+
+                        <label class="field-label">
+                            <i class="bi bi-calendar-event"></i>
+                            Sale Date
+                        </label>
+
+                        <input
+                            type="date"
+                            name="sale_date"
+                            class="form-control"
+                            required
+                        >
+
+                        <div class="field-help">
+                            Select the date of your crop sale.
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUANTITY SOLD -->
+                    <div class="col-md-6">
+
+                        <label class="field-label">
+                            <i class="bi bi-box-arrow-up-right"></i>
+                            Quantity Sold
+                        </label>
+
+                        <input
+                            type="number"
+                            step="0.01"
+                            min="0.01"
+                            name="quantity_sold"
+                            id="quantity_sold"
+                            class="form-control"
+                            placeholder="Enter quantity sold"
+                            required
+                        >
+
+                        <div class="field-help">
+                            Enter the quantity sold from your harvest.
+                        </div>
+
+                    </div>
+
+
+                    <!-- UNIT PRICE -->
+                    <div class="col-md-6">
+
+                        <label class="field-label">
+                            <i class="bi bi-currency-rupee"></i>
+                            Price per Bag (₹)
+                        </label>
+
+                        <input
+                            type="number"
+                            step="0.01"
+                            min="0.01"
+                            name="unit_price"
+                            id="unit_price"
+                            class="form-control"
+                            placeholder="Enter price per bag"
+                            required
+                        >
+
+                        <div class="field-help">
+                            Enter the selling price for one bag.
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REVENUE PREVIEW -->
+                <div class="revenue-box">
+
+                    <div class="d-flex align-items-center gap-3">
+
+                        <i class="bi bi-graph-up-arrow"></i>
+
+                        <div>
+                            <small>Estimated Sales Revenue</small>
+                            <strong id="revenue_preview">₹0.00</strong>
+                        </div>
+
+                    </div>
+
+                    <small class="text-muted d-block mt-2">
+                        Quantity Sold × Price per Bag
+                    </small>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+                <div class="form-actions d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+                    <a href="{% url 'crop_detail' crop.pk %}"
+                       class="btn-sale-cancel">
+
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Back to Crop
+
+                    </a>
+
+
+                    <button type="submit" class="btn btn-sale-save">
+
+                        <i class="bi bi-check-circle-fill me-2"></i>
+                        Save Sale
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- REVENUE PREVIEW SCRIPT -->
+<script>
+    const quantityInput = document.getElementById('quantity_sold');
+    const priceInput = document.getElementById('unit_price');
+    const revenuePreview = document.getElementById('revenue_preview');
+
+    function calculateRevenue() {
+
+        const quantity = parseFloat(quantityInput.value) || 0;
+        const price = parseFloat(priceInput.value) || 0;
+
+        const revenue = quantity * price;
+
+        revenuePreview.textContent = '₹' + revenue.toFixed(2);
+    }
+
+    quantityInput.addEventListener('input', calculateRevenue);
+    priceInput.addEventListener('input', calculateRevenue);
+</script>
+
+{% endblock %}

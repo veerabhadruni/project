@@ -1,0 +1,639 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Farmer Profile | AgriSense{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+/* Main Container */
+
+.profile-wrapper {
+    max-width: 1150px;
+    margin: 20px auto;
+}
+
+/* Profile Banner */
+
+.profile-banner {
+    position: relative;
+    background:
+        linear-gradient(100deg, rgba(15,65,34,0.96), rgba(35,112,58,0.78)),
+        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=85');
+
+    background-size: cover;
+    background-position: center;
+    border-radius: 16px;
+    padding: 28px 35px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    min-height: 155px;
+}
+
+.banner-content h2 {
+    color: white;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.banner-content p {
+    color: #e0f0e3;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.banner-icon {
+    font-size: 58px;
+    color: #c8f29c;
+    opacity: 0.9;
+}
+
+/* Main Profile Card */
+
+.profile-card {
+    background: white;
+    border: 1px solid #e5eee5;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 22px rgba(25,75,40,0.07);
+}
+
+/* Card Heading */
+
+.card-heading {
+    padding: 23px 28px;
+    border-bottom: 1px solid #eaf0e9;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.heading-icon {
+    width: 43px;
+    height: 43px;
+    background: #e7f4e8;
+    color: #287b42;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 21px;
+}
+
+.card-heading h5 {
+    color: #205c35;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.card-heading p {
+    color: #849087;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* Form Body */
+
+.profile-body {
+    padding: 28px;
+}
+
+/* Section Heading */
+
+.section-title {
+    color: #205c35;
+    font-size: 15px;
+    font-weight: 600;
+    padding-bottom: 12px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #e9f0e8;
+}
+
+.section-title i {
+    color: #328149;
+    margin-right: 8px;
+}
+
+/* Form Group */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-label {
+    color: #405346;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* Input Fields */
+
+.profile-input {
+    border: 1px solid #dce7dd;
+    background: #f9fcf9;
+    border-radius: 8px;
+    padding: 11px 13px;
+    font-size: 13px;
+    color: #344a39;
+    transition: 0.3s;
+    width: 100%;
+}
+
+.profile-input:focus {
+    background: white;
+    border-color: #328149;
+    box-shadow: 0 0 0 3px rgba(50,129,73,0.10);
+    outline: none;
+}
+
+.profile-input[readonly] {
+    background: #edf3ed;
+    color: #77847a;
+    cursor: not-allowed;
+}
+
+/* Input Icons */
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper i {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8da391;
+    font-size: 15px;
+    pointer-events: none;
+}
+
+/* Save Button */
+
+.save-btn {
+    background: linear-gradient(135deg, #328149, #195c30);
+    border: none;
+    color: white;
+    padding: 11px 27px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.save-btn:hover {
+    background: linear-gradient(135deg, #246e39, #104623);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 13px rgba(25,92,48,0.2);
+}
+
+/* Form Note */
+
+.form-note {
+    background: #f0f7ef;
+    border: 1px solid #e0ebdf;
+    border-radius: 9px;
+    padding: 12px 15px;
+    color: #53715a;
+    font-size: 12px;
+}
+
+/* Messages */
+
+.alert {
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+/* Footer */
+
+.profile-footer {
+    background: #f7faf7;
+    border-top: 1px solid #e8eee8;
+    padding: 14px;
+    text-align: center;
+    color: #718174;
+    font-size: 12px;
+}
+
+/* Responsive */
+
+@media(max-width: 768px) {
+
+    .profile-wrapper {
+        margin: 10px auto;
+    }
+
+    .profile-banner {
+        padding: 23px;
+        min-height: 135px;
+    }
+
+    .banner-content h2 {
+        font-size: 21px;
+    }
+
+    .banner-icon {
+        font-size: 42px;
+    }
+
+    .profile-body {
+        padding: 20px;
+    }
+
+    .card-heading {
+        padding: 20px;
+    }
+
+}
+
+@media(max-width: 480px) {
+
+    .banner-icon {
+        display: none;
+    }
+
+    .save-btn {
+        width: 100%;
+    }
+
+}
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container-fluid profile-wrapper">
+
+    <!-- PROFILE BANNER -->
+
+    <div class="profile-banner">
+
+        <div class="banner-content">
+
+            <h2>
+                <i class="bi bi-person-circle me-2"></i>
+                Farmer Profile
+            </h2>
+
+            <p>
+                Manage your personal information and farming details
+                in one place.
+            </p>
+
+        </div>
+
+        <div class="banner-icon">
+            <i class="bi bi-tree-fill"></i>
+        </div>
+
+    </div>
+
+
+    <!-- PROFILE CARD -->
+
+    <div class="profile-card">
+
+
+        <!-- CARD HEADING -->
+
+        <div class="card-heading">
+
+            <div class="heading-icon">
+                <i class="bi bi-person-lines-fill"></i>
+            </div>
+
+            <div>
+
+                <h5>Personal Details</h5>
+
+                <p>Update and maintain your farmer information</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROFILE FORM -->
+
+        <div class="profile-body">
+
+
+            <!-- SUCCESS MESSAGES -->
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="alert alert-success alert-dismissible fade show">
+
+                        <i class="bi bi-check-circle-fill me-2"></i>
+
+                        {{ message }}
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert">
+                        </button>
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <!-- PERSONAL INFORMATION -->
+
+                <h6 class="section-title">
+
+                    <i class="bi bi-person-vcard"></i>
+
+                    Personal Information
+
+                </h6>
+
+
+                <div class="row">
+
+
+                    <!-- Username -->
+
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+
+                            <label class="form-label">
+                                Username
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <input type="text"
+                                       class="profile-input"
+                                       value="{{ request.user.username }}"
+                                       readonly>
+
+                                <i class="bi bi-person"></i>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Email -->
+
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+
+                            <label class="form-label">
+                                Email Address
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <input type="email"
+                                       name="email"
+                                       class="profile-input"
+                                       value="{{ request.user.email }}"
+                                       maxlength="254"
+                                       required>
+
+                                <i class="bi bi-envelope"></i>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Mobile -->
+
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+
+                            <label class="form-label">
+                                Mobile Number
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <input type="text"
+                                       name="mobile"
+                                       class="profile-input"
+                                       value="{{ profile.mobile }}"
+                                       maxlength="15"
+                                       required>
+
+                                <i class="bi bi-telephone"></i>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- FARMING INFORMATION -->
+
+                <h6 class="section-title mt-3">
+
+                    <i class="bi bi-tree-fill"></i>
+
+                    Farming Information
+
+                </h6>
+
+
+                <div class="row">
+
+
+                    <!-- Village -->
+
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+
+                            <label class="form-label">
+                                Village
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <input type="text"
+                                       name="village"
+                                       class="profile-input"
+                                       value="{{ profile.village }}"
+                                       maxlength="100"
+                                       required>
+
+                                <i class="bi bi-geo-alt"></i>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Taluk -->
+
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+
+                            <label class="form-label">
+                                Taluk
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <input type="text"
+                                       name="taluk"
+                                       class="profile-input"
+                                       value="{{ profile.taluk }}"
+                                       maxlength="100"
+                                       required>
+
+                                <i class="bi bi-geo"></i>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- District -->
+
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+
+                            <label class="form-label">
+                                District
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <input type="text"
+                                       name="district"
+                                       class="profile-input"
+                                       value="{{ profile.district }}"
+                                       maxlength="100"
+                                       required>
+
+                                <i class="bi bi-map"></i>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Total Land -->
+
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+
+                            <label class="form-label">
+                                Total Land (Acres)
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <input type="number"
+                                       name="total_land_acres"
+                                       class="profile-input"
+                                       value="{{ profile.total_land_acres }}"
+                                       min="0"
+                                       max="9999.99"
+                                       step="0.01"
+                                       required>
+
+                                <i class="bi bi-rulers"></i>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- INFORMATION NOTE -->
+
+                <div class="form-note mb-4">
+
+                    <i class="bi bi-info-circle-fill me-2"></i>
+
+                    Please ensure your personal and farming details
+                    are correct before saving.
+
+                </div>
+
+
+                <!-- SAVE BUTTON -->
+
+                <div class="d-flex justify-content-end">
+
+                    <button type="submit" class="btn save-btn">
+
+                        <i class="bi bi-check-circle me-2"></i>
+
+                        Save Changes
+
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="profile-footer">
+
+            <i class="bi bi-shield-check text-success me-1"></i>
+
+            AgriSense – Smart Agriculture Management System
+
+        </div>
+
+
+    </div>
+
+</div>
+
+{% endblock %}

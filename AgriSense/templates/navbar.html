@@ -1,0 +1,234 @@
+
+<nav class="navbar navbar-expand-lg agr-navbar">
+    <div class="container-fluid px-lg-4">
+
+        <!-- Logo -->
+        <a class="navbar-brand agr-brand" href="{% url 'dashboard' %}">
+            <div class="logo-box">
+                <i class="bi bi-flower3"></i>
+            </div>
+            <div class="brand-text">
+                <span>Agri<span>Sense</span></span>
+                <small>GROW SMARTER</small>
+            </div>
+        </a>
+
+        <!-- Mobile Menu -->
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar">
+            <i class="bi bi-list"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <!-- Menu -->
+            <ul class="navbar-nav mx-auto agr-menu">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'dashboard' %}">
+                        <i class="bi bi-grid"></i>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'my_crops' %}">
+                        <i class="bi bi-flower1"></i>
+                        My Crops
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'profile' %}">
+                        <i class="bi bi-person"></i>
+                        Profile
+                    </a>
+                </li>
+
+            </ul>
+
+            <!-- Right Actions -->
+            <div class="agr-actions">
+
+                <div class="translate-area">
+                    <i class="bi bi-translate"></i>
+                    <div id="google_translate_element"></div>
+                </div>
+
+                <div class="action-divider"></div>
+
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-link">
+                        <i class="bi bi-box-arrow-right"></i>
+                        Logout
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</nav>
+
+<style>
+.agr-navbar {
+    background: #ffffff;
+    min-height: 76px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e8eee9;
+    box-shadow: 0 3px 14px rgba(25, 65, 40, 0.06);
+}
+
+/* Brand */
+.agr-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.logo-box {
+    height: 45px;
+    width: 45px;
+    background: #e8f5e9;
+    color: #258348;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 13px;
+    font-size: 25px;
+}
+
+.brand-text > span {
+    font-size: 23px;
+    font-weight: 800;
+    color: #194b30;
+    letter-spacing: -0.7px;
+}
+
+.brand-text > span > span {
+    color: #3c9b58;
+}
+
+.brand-text small {
+    display: block;
+    font-size: 9px;
+    color: #829387;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-top: 1px;
+}
+
+/* Navigation */
+.agr-menu {
+    gap: 8px;
+}
+
+.agr-menu .nav-link {
+    color: #596b5f;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 17px !important;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    transition: 0.25s;
+}
+
+.agr-menu .nav-link i {
+    font-size: 17px;
+}
+
+.agr-menu .nav-link:hover {
+    background: #edf7ef;
+    color: #24834a;
+}
+
+/* Right section */
+.agr-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.translate-area {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #43865a;
+}
+
+.translate-area > i {
+    font-size: 19px;
+}
+
+#google_translate_element select {
+    border: 1px solid #e0e9e2;
+    background: #f8fbf8;
+    color: #42584a;
+    border-radius: 8px;
+    padding: 7px 8px;
+    font-size: 12px;
+    max-width: 135px;
+    outline: none;
+}
+
+.action-divider {
+    width: 1px;
+    height: 30px;
+    background: #e5ebe6;
+}
+
+.agr-actions form {
+    margin: 0;
+}
+
+.logout-link {
+    border: none;
+    background: transparent;
+    color: #c34b42;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    transition: 0.25s;
+}
+
+.logout-link:hover {
+    background: #fff0ee;
+    color: #a92c25;
+}
+
+/* Mobile */
+.navbar-toggler {
+    border: 1px solid #dce9df;
+    color: #287b45;
+    font-size: 24px;
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+@media(max-width: 991px) {
+    .agr-menu {
+        padding: 15px 0;
+        gap: 3px;
+    }
+
+    .agr-menu .nav-link {
+        padding: 11px 13px !important;
+    }
+
+    .agr-actions {
+        border-top: 1px solid #edf1ed;
+        padding-top: 15px;
+        flex-wrap: wrap;
+    }
+}
+</style>

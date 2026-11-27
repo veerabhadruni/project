@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgriManage | Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        /* GENERAL STYLING */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            background: linear-gradient(
+                135deg,
+                #e8f2e5,
+                #d5e8d2,
+                #eff5e9
+            );
+        }
+
+        /* MAIN LOGIN CONTAINER */
+
+        .login-container {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 620px;
+
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+
+            background: #ffffff;
+            border-radius: 24px;
+            overflow: hidden;
+
+            box-shadow: 0 20px 60px rgba(40, 80, 45, 0.15);
+        }
+
+        /* LEFT WELCOME PANEL */
+
+        .welcome-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            padding: 45px;
+            color: white;
+
+            background:
+                linear-gradient(
+                    rgba(15, 65, 40, 0.55),
+                    rgba(15, 65, 40, 0.80)
+                ),
+                url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85")
+                center / cover no-repeat;
+        }
+
+        /* BRAND NAME */
+
+        .brand {
+            font-size: 27px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .brand span {
+            color: #c3ed9b;
+        }
+
+        .brand-icon {
+            font-size: 30px;
+            margin-right: 8px;
+        }
+
+        /* WELCOME TEXT */
+
+        .welcome-content h1 {
+            font-size: 40px;
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+
+        .welcome-content h1 span {
+            color: #c3ed9b;
+        }
+
+        .welcome-content p {
+            font-size: 13px;
+            line-height: 2;
+            color: #edf7ed;
+        }
+
+        /* FEATURES */
+
+        .features {
+            margin-top: 28px;
+        }
+
+        .features p {
+            margin: 15px 0;
+            font-size: 13px;
+        }
+
+        .features span {
+            color: #c3ed9b;
+            margin-right: 10px;
+        }
+
+        /* COPYRIGHT */
+
+        .copyright {
+            font-size: 11px;
+            color: #e0eee0;
+        }
+
+        /* RIGHT LOGIN PANEL */
+
+        .form-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            padding: 55px 50px;
+            background: #ffffff;
+        }
+
+        .form-icon {
+            width: 55px;
+            height: 55px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            border-radius: 15px;
+            background: #e9f5e9;
+
+            font-size: 27px;
+            margin-bottom: 22px;
+        }
+
+        .form-panel h2 {
+            color: #244c32;
+            font-size: 29px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: #87958a;
+            margin-bottom: 32px;
+        }
+
+        /* FORM GROUP */
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        /* LABELS */
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #34543c;
+            margin-bottom: 9px;
+        }
+
+        /* INPUT FIELDS */
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+
+            border: 1px solid #dce8dc;
+            border-radius: 11px;
+
+            outline: none;
+            background: #f9fcf8;
+
+            font-family: inherit;
+            font-size: 13px;
+
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #52965c;
+            background: white;
+
+            box-shadow: 0 0 0 4px rgba(82,150,92,0.10);
+        }
+
+        .form-group input::placeholder {
+            color: #aab6aa;
+        }
+
+        /* LOGIN BUTTON */
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+
+            border: none;
+            border-radius: 11px;
+
+            background: linear-gradient(
+                135deg,
+                #579c60,
+                #287342
+            );
+
+            color: white;
+
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+
+            cursor: pointer;
+            transition: 0.3s;
+
+            box-shadow: 0 7px 18px rgba(40,115,66,0.18);
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(
+                135deg,
+                #40864b,
+                #1c5c32
+            );
+
+            transform: translateY(-2px);
+
+            box-shadow: 0 10px 22px rgba(40,115,66,0.25);
+        }
+
+        /* REGISTRATION LINK */
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+
+            font-size: 12px;
+            color: #87958a;
+        }
+
+        .register-link a {
+            color: #34834b;
+            font-weight: 600;
+            text-decoration: none;
+            margin-left: 4px;
+        }
+
+        .register-link a:hover {
+            color: #174d2a;
+            text-decoration: underline;
+        }
+
+        /* ERROR MESSAGE */
+
+        .error-message {
+            padding: 12px;
+            margin-bottom: 17px;
+
+            border-radius: 9px;
+
+            background: #fff0ee;
+            color: #b42318;
+
+            font-size: 12px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+
+            color: #a0aaa1;
+            font-size: 10px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 760px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .login-container {
+                max-width: 450px;
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-panel {
+                min-height: 220px;
+                padding: 28px;
+                gap: 25px;
+            }
+
+            .welcome-content h1 {
+                font-size: 28px;
+            }
+
+            .welcome-content p,
+            .features,
+            .copyright {
+                display: none;
+            }
+
+            .form-panel {
+                padding: 35px 27px;
+            }
+
+            .form-panel h2 {
+                font-size: 25px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <!-- LEFT WELCOME SECTION -->
+
+        <div class="welcome-panel">
+
+            <div class="brand">
+
+                <span class="brand-icon">🌱</span>
+
+                Agri<span>Sense</span>
+
+            </div>
+
+            <div class="welcome-content">
+
+                <h1>
+                    Welcome to<br>
+                    Smart <span>Farming.</span>
+                </h1>
+
+                <p>
+                    Welcome to AgriSense, your smart
+                    agricultural management platform.
+
+                    Manage crops, monitor farming activities,
+                    improve productivity and make better
+                    agricultural decisions with technology.
+                </p>
+
+                <div class="features">
+
+                    <p>
+                        <span>✦</span>
+                        Smart Crop Management
+                    </p>
+
+                    <p>
+                        <span>✦</span>
+                        Farm Activity Monitoring
+                    </p>
+
+                    <p>
+                        <span>✦</span>
+                        Agricultural Information
+                    </p>
+
+                    <p>
+                        <span>✦</span>
+                        Better Farming Decisions
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="copyright">
+
+                © 2026 AgriSense |
+                Growing a Better Future
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT LOGIN SECTION -->
+
+        <div class="form-panel">
+
+            <div class="form-icon">
+                🌿
+            </div>
+
+            <h2>Welcome Back!</h2>
+
+            <p class="subtitle">
+                Please sign in to continue to your account.
+            </p>
+
+
+            <!-- DJANGO MESSAGES -->
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="error-message">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+
+            <!-- LOGIN ERRORS -->
+
+            {% if form.errors %}
+
+                <div class="error-message">
+
+                    Invalid username or password.
+                    Please try again.
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- LOGIN FORM -->
+
+            <form method="POST" action="{% url 'login' %}">
+
+                {% csrf_token %}
+
+                {% if next %}
+
+                    <input type="hidden"
+                           name="next"
+                           value="{{ next }}">
+
+                {% endif %}
+
+
+                <!-- USERNAME -->
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- SIGN IN BUTTON -->
+
+                <button type="submit" class="login-btn">
+
+                    Sign In &nbsp; →
+
+                </button>
+
+            </form>
+
+
+            <!-- FIRST TIME USER REGISTRATION -->
+
+            <div class="register-link">
+
+                New to AgriSense?
+
+                <a href="{% url 'register' %}">
+                    Create an Account
+                </a>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <div class="footer">
+
+                Secure Login | AgriManage
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

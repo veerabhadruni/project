@@ -1,0 +1,558 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .agri-expense {
+        padding: 22px 10px;
+        color: #263c2c;
+    }
+
+    /* Header */
+    .agri-header {
+        background: linear-gradient(120deg, #123f29, #207447, #31965a);
+        border-radius: 18px;
+        padding: 30px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 28px;
+        box-shadow: 0 8px 22px rgba(22, 91, 49, .13);
+    }
+
+    .agri-header::after {
+        content: "";
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        right: -45px;
+        top: -75px;
+        border: 25px solid rgba(255,255,255,.07);
+        border-radius: 50%;
+    }
+
+    .header-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .header-icon {
+        width: 58px;
+        height: 58px;
+        background: rgba(255,255,255,.15);
+        border: 1px solid rgba(255,255,255,.2);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+    }
+
+    .agri-header h2 {
+        font-size: 27px;
+        font-weight: 750;
+        margin-bottom: 6px;
+    }
+
+    .agri-header p {
+        color: #d9f0df;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .crop-label {
+        display: inline-block;
+        margin-top: 13px;
+        padding: 7px 13px;
+        background: rgba(255,255,255,.15);
+        border-radius: 7px;
+        font-size: 13px;
+        color: white;
+    }
+
+    /* Main Form */
+    .expense-main {
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    .expense-card {
+        background: #fff;
+        border: 1px solid #e9f0e9;
+        border-radius: 17px;
+        padding: 32px;
+        box-shadow: 0 5px 22px rgba(32, 75, 42, .055);
+    }
+
+    .form-title {
+        color: #17472c;
+        font-weight: 750;
+        font-size: 21px;
+        margin-bottom: 6px;
+    }
+
+    .form-description {
+        color: #829087;
+        font-size: 13px;
+        margin-bottom: 28px;
+    }
+
+    /* Section Heading */
+    .form-section {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin: 27px 0 19px;
+        padding-bottom: 13px;
+        border-bottom: 1px solid #e9f0e9;
+    }
+
+    .section-icon {
+        width: 36px;
+        height: 36px;
+        background: #e9f5ec;
+        color: #258049;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+    }
+
+    .form-section h6 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        color: #28583a;
+    }
+
+    .form-section small {
+        color: #94a198;
+        font-size: 11px;
+    }
+
+    /* Input Fields */
+    .field-label {
+        color: #344f3b;
+        font-size: 13px;
+        font-weight: 650;
+        margin-bottom: 9px;
+    }
+
+    .field-label i {
+        color: #368b50;
+        margin-right: 5px;
+    }
+
+    .agri-expense .form-control,
+    .agri-expense .form-select {
+        min-height: 47px;
+        background-color: #fafcf9;
+        border: 1px solid #dfe9df;
+        border-radius: 9px;
+        padding: 11px 14px;
+        font-size: 13px;
+        color: #344b39;
+        transition: .2s;
+    }
+
+    .agri-expense .form-control:focus,
+    .agri-expense .form-select:focus {
+        border-color: #31965a;
+        background-color: #fff;
+        box-shadow: 0 0 0 3px rgba(49,150,90,.11);
+    }
+
+    .agri-expense textarea.form-control {
+        min-height: 115px;
+        resize: vertical;
+    }
+
+    .optional-text {
+        color: #9aa59d;
+        font-size: 11px;
+        font-weight: 400;
+    }
+
+    .field-help {
+        color: #97a198;
+        font-size: 11px;
+        margin-top: 6px;
+    }
+
+    /* Crop Details */
+    .crop-info {
+        background: #f1f8f2;
+        border: 1px solid #e0eee2;
+        border-radius: 11px;
+        padding: 15px 18px;
+        margin-bottom: 25px;
+    }
+
+    .crop-info i {
+        color: #26834b;
+        font-size: 21px;
+    }
+
+    .crop-info small {
+        color: #7c8c80;
+        font-size: 11px;
+        display: block;
+    }
+
+    .crop-info strong {
+        color: #28563a;
+        font-size: 14px;
+    }
+
+    /* Note */
+    .agri-note {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        background: #f5f9ee;
+        border: 1px solid #e7efd9;
+        border-radius: 10px;
+        padding: 15px;
+        margin-top: 26px;
+    }
+
+    .agri-note i {
+        color: #78a43c;
+        font-size: 19px;
+    }
+
+    .agri-note p {
+        color: #63754e;
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    /* Buttons */
+    .form-actions {
+        border-top: 1px solid #edf1ed;
+        margin-top: 28px;
+        padding-top: 23px;
+    }
+
+    .btn-agri-save {
+        background: #237b45;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 12px 25px;
+        font-size: 13px;
+        font-weight: 650;
+        transition: .25s;
+    }
+
+    .btn-agri-save:hover {
+        background: #165b32;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 12px rgba(35,123,69,.2);
+    }
+
+    .btn-agri-cancel {
+        background: white;
+        color: #53665a;
+        border: 1px solid #dce5dc;
+        border-radius: 9px;
+        padding: 12px 23px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .btn-agri-cancel:hover {
+        background: #f2f7f2;
+        color: #245b36;
+    }
+
+    @media(max-width: 576px) {
+        .agri-header {
+            padding: 22px;
+        }
+
+        .agri-header h2 {
+            font-size: 22px;
+        }
+
+        .expense-card {
+            padding: 20px;
+        }
+    }
+</style>
+
+
+<div class="agri-expense">
+
+    <!-- PROFESSIONAL HEADER -->
+    <div class="agri-header">
+
+        <div class="header-content">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <div class="header-icon">
+                    <i class="bi bi-wallet2"></i>
+                </div>
+
+                <div>
+                    <h2>Crop Expense Management</h2>
+                    <p>Track your farming investments and manage cultivation costs.</p>
+                </div>
+
+            </div>
+
+            <div class="crop-label">
+                <i class="bi bi-flower1 me-2"></i>
+                Current Crop: <strong>{{ crop.name }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- EXPENSE FORM -->
+    <div class="expense-main">
+
+        <div class="expense-card">
+
+            <div>
+                <h4 class="form-title">Add New Expense</h4>
+                <p class="form-description">
+                    Enter your farming expense information to maintain
+                    accurate crop financial records.
+                </p>
+            </div>
+
+
+            <!-- CROP INFORMATION -->
+            <div class="crop-info">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <i class="bi bi-tree-fill"></i>
+
+                    <div>
+                        <small>Selected Crop</small>
+                        <strong>{{ crop.name }}</strong>
+                    </div>
+
+                    <div class="ms-auto text-end">
+                        <small>Season</small>
+                        <strong>{{ crop.season }}</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <form method="post">
+
+                {% csrf_token %}
+
+
+                <!-- SECTION 1 -->
+                <div class="form-section">
+
+                    <div class="section-icon">
+                        <i class="bi bi-info-circle"></i>
+                    </div>
+
+                    <div>
+                        <h6>Expense Details</h6>
+                        <small>Enter basic expense information</small>
+                    </div>
+
+                </div>
+
+
+                <div class="row g-4">
+
+                    <!-- DATE -->
+                    <div class="col-md-6">
+
+                        <label class="field-label">
+                            <i class="bi bi-calendar-event"></i>
+                            Expense Date
+                        </label>
+
+                        <input
+                            type="date"
+                            name="expense_date"
+                            class="form-control"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- CATEGORY -->
+                    <div class="col-md-6">
+
+                        <label class="field-label">
+                            <i class="bi bi-tags"></i>
+                            Expense Category
+                        </label>
+
+                        <select
+                            name="category"
+                            class="form-select"
+                            required
+                        >
+
+                            <option value="">Choose expense category</option>
+                            <option value="seeds">Seeds</option>
+                            <option value="fertilizer">Fertilizer</option>
+                            <option value="pesticides">Pesticides</option>
+                            <option value="labour">Labour</option>
+                            <option value="tractor">Tractor / Ploughing</option>
+                            <option value="irrigation">Irrigation / Electricity</option>
+                            <option value="equipment">Equipment Rental</option>
+                            <option value="transport">Transport</option>
+                            <option value="harvesting">Harvesting</option>
+                            <option value="other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- AMOUNT -->
+                    <div class="col-md-6">
+
+                        <label class="field-label">
+                            <i class="bi bi-currency-rupee"></i>
+                            Expense Amount
+                        </label>
+
+                        <input
+                            type="number"
+                            step="0.01"
+                            min="0.01"
+                            name="amount"
+                            class="form-control"
+                            placeholder="Enter amount in ₹"
+                            required
+                        >
+
+                        <div class="field-help">
+                            Enter the total amount spent.
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUANTITY -->
+                    <div class="col-md-6">
+
+                        <label class="field-label">
+                            <i class="bi bi-box-seam"></i>
+                            Quantity
+                            <span class="optional-text">(Optional)</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            name="quantity"
+                            class="form-control"
+                            placeholder="e.g. 10 kg, 5 bags"
+                        >
+
+                        <div class="field-help">
+                            Mention quantity and measurement unit.
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SECTION 2 -->
+                <div class="form-section">
+
+                    <div class="section-icon">
+                        <i class="bi bi-card-text"></i>
+                    </div>
+
+                    <div>
+                        <h6>Additional Information</h6>
+                        <small>Add notes about this expense</small>
+                    </div>
+
+                </div>
+
+
+                <div class="row">
+
+                    <div class="col-12">
+
+                        <label class="field-label">
+                            <i class="bi bi-pencil-square"></i>
+                            Expense Description
+                            <span class="optional-text">(Optional)</span>
+                        </label>
+
+                        <textarea
+                            name="description"
+                            class="form-control"
+                            rows="4"
+                            placeholder="Describe the expense, purpose, supplier or any additional details..."
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INFORMATION NOTE -->
+                <div class="agri-note">
+
+                    <i class="bi bi-lightbulb-fill"></i>
+
+                    <p>
+                        <strong>AgriSense Tip</strong><br>
+                        Maintain accurate expense records to monitor
+                        cultivation costs and understand the profitability
+                        of your crops.
+                    </p>
+
+                </div>
+
+
+                <!-- ACTION BUTTONS -->
+                <div class="form-actions d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+                    <a href="{% url 'crop_detail' crop.pk %}"
+                       class="btn btn-agri-cancel">
+
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Back to Crop
+
+                    </a>
+
+
+                    <button type="submit" class="btn btn-agri-save">
+
+                        <i class="bi bi-check-circle-fill me-2"></i>
+                        Save Expense
+
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

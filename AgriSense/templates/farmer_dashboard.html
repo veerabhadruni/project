@@ -1,0 +1,611 @@
+
+{% extends 'base.html' %}
+
+{% block title %}AgriSense | Dashboard{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+/* Dashboard Background */
+
+.dashboard-container {
+    max-width: 1400px;
+    margin: auto;
+}
+
+/* Welcome Banner */
+
+.welcome-banner {
+    position: relative;
+    background:
+        linear-gradient(90deg, rgba(15, 67, 35, 0.94), rgba(25, 92, 48, 0.72)),
+        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=85');
+
+    background-size: cover;
+    background-position: center;
+    border-radius: 16px;
+    padding: 30px;
+    color: white;
+    margin-bottom: 25px;
+    min-height: 175px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.welcome-banner h2 {
+    color: white;
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.welcome-banner p {
+    color: #e3f2e5;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.welcome-banner .welcome-icon {
+    font-size: 55px;
+    color: #c8f29c;
+    opacity: 0.95;
+}
+
+/* Add Crop Button */
+
+.add-crop-btn {
+    background: #c8f29c;
+    color: #195c30;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-block;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.add-crop-btn:hover {
+    background: white;
+    color: #195c30;
+    transform: translateY(-2px);
+}
+
+/* Section Heading */
+
+.section-heading {
+    font-size: 19px;
+    font-weight: 600;
+    color: #195c30;
+    margin-bottom: 17px;
+}
+
+/* Summary Cards */
+
+.summary-card {
+    background: white;
+    border: 1px solid #e8eee6;
+    border-radius: 13px;
+    padding: 19px;
+    height: 100%;
+    transition: 0.3s;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.035);
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(0,0,0,0.08);
+}
+
+.summary-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.summary-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 21px;
+}
+
+.icon-green {
+    background: #e5f5e8;
+}
+
+.icon-blue {
+    background: #e6f1ff;
+}
+
+.icon-yellow {
+    background: #fff5db;
+}
+
+.icon-purple {
+    background: #f1eaff;
+}
+
+.icon-orange {
+    background: #fff0e5;
+}
+
+.icon-red {
+    background: #ffe9e7;
+}
+
+.summary-label {
+    color: #718078;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 7px;
+}
+
+.summary-value {
+    color: #243b2c;
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+.summary-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 20px;
+}
+
+/* Recent Crops Section */
+
+.recent-crops-card {
+    background: white;
+    border: 1px solid #e8eee6;
+    border-radius: 14px;
+    padding: 22px;
+    margin-top: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.035);
+}
+
+.recent-crops-title {
+    font-size: 19px;
+    font-weight: 600;
+    color: #195c30;
+    margin-bottom: 0;
+}
+
+.recent-crops-subtitle {
+    font-size: 12px;
+    color: #849087;
+    margin-top: 5px;
+}
+
+/* Table */
+
+.crop-table {
+    margin-top: 18px;
+    min-width: 600px;
+}
+
+.crop-table thead th {
+    background: #f0f7ef;
+    color: #315c3b;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 13px;
+    border-bottom: 1px solid #e3ece1;
+    white-space: nowrap;
+}
+
+.crop-table tbody td {
+    font-size: 13px;
+    color: #46564a;
+    padding: 14px 13px;
+    vertical-align: middle;
+}
+
+.crop-table tbody tr:hover {
+    background: #f8fbf7;
+}
+
+/* View Button */
+
+.view-btn {
+    border: 1px solid #328149;
+    color: #328149;
+    background: white;
+    border-radius: 6px;
+    padding: 5px 13px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.view-btn:hover {
+    background: #328149;
+    color: white;
+}
+
+/* Empty State */
+
+.empty-state {
+    text-align: center;
+    padding: 30px;
+    color: #829087;
+    font-size: 13px;
+}
+
+.empty-state i {
+    display: block;
+    font-size: 32px;
+    color: #9bb89e;
+    margin-bottom: 10px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .welcome-banner {
+        padding: 22px;
+        min-height: 160px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .welcome-banner h2 {
+        font-size: 21px;
+    }
+
+    .welcome-banner .welcome-icon {
+        display: none;
+    }
+
+    .summary-value {
+        font-size: 22px;
+    }
+
+    .recent-crops-card {
+        padding: 15px;
+    }
+
+}
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- WELCOME BANNER -->
+
+    <div class="welcome-banner">
+
+        <div>
+
+            <h2>Welcome to AgriSense 🌱</h2>
+
+            <p>
+                Manage your farming activities and monitor your
+                agricultural performance in one place.
+            </p>
+
+            <a href="{% url 'crop_create' %}" class="add-crop-btn mt-3">
+
+                <i class="bi bi-plus-circle"></i>
+                Add New Crop
+
+            </a>
+
+        </div>
+
+        <div class="welcome-icon">
+            <i class="bi bi-tree-fill"></i>
+        </div>
+
+    </div>
+
+
+    <!-- DASHBOARD SUMMARY -->
+
+    <h4 class="section-heading">
+
+        <i class="bi bi-grid-fill me-2"></i>
+        Dashboard Summary
+
+    </h4>
+
+
+    <div class="row g-3">
+
+
+        <!-- ACTIVE CROPS -->
+
+        <div class="col-sm-6 col-lg-4">
+
+            <div class="summary-card">
+
+                <div class="summary-top">
+
+                    <div class="summary-icon icon-green">
+                        🌾
+                    </div>
+
+                    <span class="summary-tag bg-success-subtle text-success">
+                        Active
+                    </span>
+
+                </div>
+
+                <p class="summary-label">Active Crops</p>
+
+                <h3 class="summary-value">
+                    {{ active_crops_count }}
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOTAL LAND -->
+
+        <div class="col-sm-6 col-lg-4">
+
+            <div class="summary-card">
+
+                <div class="summary-top">
+
+                    <div class="summary-icon icon-blue">
+                        📐
+                    </div>
+
+                    <span class="summary-tag bg-primary-subtle text-primary">
+                        Area
+                    </span>
+
+                </div>
+
+                <p class="summary-label">Total Land (Acres)</p>
+
+                <h3 class="summary-value">
+                    {{ total_acres }}
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOTAL INVESTMENT -->
+
+        <div class="col-sm-6 col-lg-4">
+
+            <div class="summary-card">
+
+                <div class="summary-top">
+
+                    <div class="summary-icon icon-yellow">
+                        💰
+                    </div>
+
+                    <span class="summary-tag bg-warning-subtle text-warning">
+                        Spent
+                    </span>
+
+                </div>
+
+                <p class="summary-label">Total Investment</p>
+
+                <h3 class="summary-value">
+                    ₹{{ total_investment }}
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOTAL SALES -->
+
+        <div class="col-sm-6 col-lg-4">
+
+            <div class="summary-card">
+
+                <div class="summary-top">
+
+                    <div class="summary-icon icon-purple">
+                        📦
+                    </div>
+
+                    <span class="summary-tag bg-info-subtle text-info">
+                        Income
+                    </span>
+
+                </div>
+
+                <p class="summary-label">Total Sales</p>
+
+                <h3 class="summary-value">
+                    ₹{{ total_sales }}
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <!-- NET PROFIT -->
+
+        <div class="col-sm-6 col-lg-4">
+
+            <div class="summary-card">
+
+                <div class="summary-top">
+
+                    <div class="summary-icon icon-orange">
+                        📈
+                    </div>
+
+                    <span class="summary-tag bg-secondary-subtle text-secondary">
+                        Result
+                    </span>
+
+                </div>
+
+                <p class="summary-label">Net Profit / Loss</p>
+
+                <h3 class="summary-value">
+                    ₹{{ total_profit }}
+                </h3>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- RECENT CROPS -->
+
+    <div class="recent-crops-card">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+            <div>
+
+                <h4 class="recent-crops-title">
+
+                    <i class="bi bi-flower1 me-2"></i>
+                    Recent Crops
+
+                </h4>
+
+                <p class="recent-crops-subtitle">
+                    Overview of your recently added crops
+                </p>
+
+            </div>
+
+            <a href="{% url 'my_crops' %}"
+               class="view-btn">
+
+                View All Crops
+                <i class="bi bi-arrow-right ms-1"></i>
+
+            </a>
+
+        </div>
+
+
+        <div class="table-responsive">
+
+            <table class="table crop-table mb-0">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Crop Name</th>
+
+                        <th>Variety</th>
+
+                        <th>Land (Acres)</th>
+
+                        <th>Status</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for crop in recent_crops %}
+
+                    <tr>
+
+                        <td class="fw-semibold">
+                            {{ crop.name }}
+                        </td>
+
+                        <td>
+                            {{ crop.variety }}
+                        </td>
+
+                        <td>
+                            {{ crop.acres }}
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-light text-dark">
+                                {{ crop.status }}
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <a href="{% url 'crop_detail' crop.pk %}"
+                               class="view-btn">
+
+                                <i class="bi bi-eye"></i>
+                                View
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="5">
+
+                            <div class="empty-state">
+
+                                <i class="bi bi-flower2"></i>
+
+                                No crops added yet.
+
+                                <br>
+
+                                Add your first crop to get started!
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

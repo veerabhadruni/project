@@ -1,0 +1,377 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .crop-page {
+        padding: 10px 5px;
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, #176b3a, #31965a);
+        color: white;
+        padding: 30px;
+        border-radius: 16px;
+        margin-bottom: 25px;
+        box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+    }
+
+    .page-header h2 {
+        font-weight: 700;
+        font-size: 28px;
+    }
+
+    .page-header p {
+        color: #e1f4e7;
+        margin-bottom: 0;
+    }
+
+    .header-btn {
+        border-radius: 9px;
+        padding: 10px 18px;
+        font-weight: 600;
+    }
+
+    .info-card {
+        background: #fff;
+        border: none;
+        border-radius: 14px;
+        padding: 22px;
+        height: 100%;
+        box-shadow: 0 3px 14px rgba(0,0,0,0.05);
+        transition: 0.3s;
+    }
+
+    .info-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 7px 20px rgba(0,0,0,0.09);
+    }
+
+    .info-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+        margin-bottom: 15px;
+    }
+
+    .green-icon {
+        background: #e4f5e9;
+        color: #238346;
+    }
+
+    .blue-icon {
+        background: #e6f0ff;
+        color: #2873d4;
+    }
+
+    .orange-icon {
+        background: #fff0dc;
+        color: #df922b;
+    }
+
+    .purple-icon {
+        background: #f0e9ff;
+        color: #8054c7;
+    }
+
+    .info-label {
+        color: #788477;
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .info-value {
+        font-size: 25px;
+        font-weight: 700;
+        color: #253b2c;
+        margin: 5px 0 0;
+    }
+
+    .section-card {
+        background: white;
+        border: none;
+        border-radius: 14px;
+        padding: 22px;
+        margin-bottom: 25px;
+        box-shadow: 0 3px 14px rgba(0,0,0,0.05);
+    }
+
+    .section-title {
+        font-size: 19px;
+        font-weight: 700;
+        color: #234a30;
+    }
+
+    .table thead th {
+        background: #f1f7f2;
+        color: #42644a;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 15px;
+        border: none;
+        white-space: nowrap;
+    }
+
+    .table tbody td {
+        padding: 15px;
+        color: #4c5c50;
+        font-size: 14px;
+        vertical-align: middle;
+    }
+
+    .table tbody tr:hover {
+        background: #f7fbf7;
+    }
+
+    .amount {
+        font-weight: 700;
+        color: #258047 !important;
+    }
+
+    .status-badge {
+        background: #e4f5e9;
+        color: #238346;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        display: inline-block;
+    }
+
+    .empty-message {
+        color: #89958b;
+        padding: 30px !important;
+        text-align: center;
+    }
+
+    @media(max-width: 768px) {
+        .page-header {
+            padding: 22px;
+        }
+
+        .page-header h2 {
+            font-size: 22px;
+        }
+
+        .header-actions {
+            margin-top: 18px;
+        }
+    }
+</style>
+
+<div class="crop-page">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+        <div class="row align-items-center">
+
+            <div class="col-md-7">
+                <div class="d-flex align-items-center gap-3 mb-2">
+                    <div style="font-size:35px;">🌾</div>
+                    <div>
+                        <h2>{{ crop.name }}</h2>
+                        <p>{{ crop.variety }} | {{ crop.season }} Season</p>
+                    </div>
+                </div>
+                <span class="badge bg-light text-success mt-2 px-3 py-2">
+                    {{ crop.status }}
+                </span>
+            </div>
+
+            <div class="col-md-5 text-md-end header-actions">
+                <a href="{% url 'expense_create' crop.pk %}"
+                   class="btn btn-light text-success header-btn me-2 mb-2">
+                    <i class="bi bi-plus-circle"></i> Add Expense
+                </a>
+
+                <a href="{% url 'sale_create' crop.pk %}"
+                   class="btn btn-warning text-dark header-btn mb-2">
+                    <i class="bi bi-cart-plus"></i> Add Sale
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- CROP INFORMATION -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="info-card">
+                <div class="info-icon green-icon">
+                    <i class="bi bi-bounding-box"></i>
+                </div>
+                <div class="info-label">Cultivated Area</div>
+                <p class="info-value">{{ crop.acres }} <small class="fs-6">Acres</small></p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="info-card">
+                <div class="info-icon blue-icon">
+                    <i class="bi bi-activity"></i>
+                </div>
+                <div class="info-label">Crop Status</div>
+                <p class="info-value fs-4">{{ crop.status }}</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="info-card">
+                <div class="info-icon purple-icon">
+                    <i class="bi bi-calendar3"></i>
+                </div>
+                <div class="info-label">Growing Season</div>
+                <p class="info-value fs-4">{{ crop.season }}</p>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- FINANCIAL SUMMARY -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="info-card">
+                <div class="info-icon orange-icon">
+                    <i class="bi bi-wallet2"></i>
+                </div>
+                <div class="info-label">Total Expenses</div>
+                <p class="info-value">₹{{ total_expense|default:"0.00" }}</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="info-card">
+                <div class="info-icon green-icon">
+                    <i class="bi bi-cash-stack"></i>
+                </div>
+                <div class="info-label">Total Sales Revenue</div>
+                <p class="info-value">₹{{ total_revenue|default:"0.00" }}</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="info-card">
+                <div class="info-icon blue-icon">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </div>
+                <div class="info-label">Net Profit / Loss</div>
+                <p class="info-value">₹{{ net_profit|default:"0.00" }}</p>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- EXPENSES TABLE -->
+    <div class="section-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h3 class="section-title mb-1">
+                    <i class="bi bi-receipt text-success"></i>
+                    Expense History
+                </h3>
+                <small class="text-muted">Track your crop cultivation expenses</small>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for expense in expenses %}
+                    <tr>
+                        <td>{{ expense.expense_date }}</td>
+                        <td>{{ expense.get_category_display }}</td>
+                        <td class="amount">₹{{ expense.amount }}</td>
+                        <td>{{ expense.description|default:"-" }}</td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="empty-message">
+                            <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+                            No expenses recorded yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+
+    <!-- SALES TABLE -->
+    <div class="section-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h3 class="section-title mb-1">
+                    <i class="bi bi-cart-check text-success"></i>
+                    Sales History
+                </h3>
+                <small class="text-muted">Monitor your crop sales and revenue</small>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>Sale Date</th>
+                        <th>Quantity Sold</th>
+                        <th>Unit Price</th>
+                        <th>Total Revenue</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for sale in sales %}
+                    <tr>
+                        <td>{{ sale.sale_date }}</td>
+                        <td>{{ sale.quantity_sold }}</td>
+                        <td>₹{{ sale.unit_price }}</td>
+                        <td class="amount">₹{{ sale.sales_revenue }}</td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="empty-message">
+                            <i class="bi bi-cart-x fs-2 d-block mb-2"></i>
+                            No sales recorded yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
