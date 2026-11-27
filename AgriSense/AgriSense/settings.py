@@ -88,7 +88,7 @@ else:
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'agri_sense',
         'USER': 'root',
-        'PASSWORD': 'os.environ.get('MySQL_PASSWORD',''),
+        'PASSWORD': os.environ.get('MySQL_PASSWORD',''),
         'HOST': 'localhost',
         'PORT': 3306
     }
